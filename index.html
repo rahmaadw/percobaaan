@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tracking Lokasi Gratis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Tracking Lokasi Saya 🚀</h2>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // buat map awal
+    var map = L.map('map').setView([0, 0], 13);
+
+    // pake OpenStreetMap gratis
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // marker lokasi user
+    var marker = L.marker([0, 0]).addTo(map);
+
+    // update posisi real-time
+    if (navigator.geolocation) {
+      navigator.geolocation.watchPosition(function(pos) {
+        var lat = pos.coords.latitude;
+        var lon = pos.coords.longitude;
+        var accuracy = pos.coords.accuracy;
+
+        marker.setLatLng([lat, lon]).bindPopup("Lokasi Kamu 📍<br>Lat: " + lat + "<br>Lon: " + lon).openPopup();
+        map.setView([lat, lon], 16);
+      }, function(err) {
+        alert("aduh jahat banget ih: " + err.message);
+      });
+    } else {
+      alert("Browser tidak support GPS");
+    }
+  </script>
+</body>
+</html>
